@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concierge of Airbnbs — Short-Term Rental Management</title>
+<meta name="description" content="Concierge of Airbnbs helps independent short-term rental hosts keep more revenue: listing management, direct booking sites, dynamic pricing, and a vetted cleaner marketplace.">
+<style>
+  :root{--ink:#0d1b2a;--mut:#4a5a6a;--line:#dde5ee;--accent:#0e7c66;--bg:#f7fafc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+  header{border-bottom:1px solid var(--line);background:#fff}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-weight:700;letter-spacing:.02em;font-size:19px}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--mut);text-decoration:none;margin-left:22px;font-size:14px}
+  nav a:hover{color:var(--ink)}
+  .hero{background:var(--bg);border-bottom:1px solid var(--line)}
+  .hero .wrap{padding:72px 22px}
+  h1{font-size:44px;line-height:1.15;letter-spacing:-.02em;max-width:760px}
+  .hero p{color:var(--mut);font-size:19px;max-width:640px;margin-top:18px}
+  .cta{display:inline-block;margin-top:26px;background:var(--accent);color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;padding:56px 0}
+  .card{border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:15px}
+  .pricing{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pricing .wrap{padding:56px 22px}
+  table{width:100%;border-collapse:collapse;margin-top:20px}
+  th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);font-size:15px}
+  th{color:var(--mut);font-weight:600}
+  .contact .wrap{padding:56px 22px}
+  .contact p{color:var(--mut)}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <div class="brand">Concierge <span>of</span> Airbnbs</div>
+  <div><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+</nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Keep more of what your rentals earn.</h1>
+  <p>We run the operations behind independent short-term rentals — listings, direct bookings, pricing, and turnovers — so hosts stop losing margin to platform fees and tool subscriptions.</p>
+  <a class="cta" href="#contact">Talk to us</a>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="grid">
+    <div class="card"><h3>Listing management</h3><p>Your properties listed and maintained on major platforms under one operator, with consistent guest communication.</p></div>
+    <div class="card"><h3>Direct booking sites</h3><p>A host-branded booking page that takes commission-free reservations and keeps the guest relationship yours.</p></div>
+    <div class="card"><h3>Dynamic pricing</h3><p>Rate recommendations driven by local demand, events and lead time — included, not another subscription.</p></div>
+    <div class="card"><h3>Vetted cleaner marketplace</h3><p>Insured turnover teams with quality checks, so cleaning is reliable and priced without markup games.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing" class="pricing"><div class="wrap">
+  <h2>Transparent pricing</h2>
+  <table>
+    <tr><th>Item</th><th>Fee</th></tr>
+    <tr><td>Host commission (Year 1)</td><td>1% of booking value</td></tr>
+    <tr><td>Guest fee (Year 1)</td><td>0%</td></tr>
+    <tr><td>Direct booking site</td><td>Included</td></tr>
+    <tr><td>Dynamic pricing</td><td>Included</td></tr>
+    <tr><td>Cleaner marketplace</td><td>10% take, free for hosts</td></tr>
+  </table>
+  <p style="margin-top:14px;color:var(--mut);font-size:14px">Terms vary by agreement. No setup fee quoted on this page.</p>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p style="margin-top:12px">
+    Email: <a href="mailto:jkcontractorsllc1@gmail.com">jkcontractorsllc1@gmail.com</a><br>
+    Phone: <a href="tel:+13109682115">(310) 968-2115</a><br>
+    Based in Menifee, California · serving Southern California hosts
+  </p>
+</div></section>
+
+<footer><div class="wrap">© <span id="y"></span> Mark J. Russell LLC · Concierge of Airbnbs · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
