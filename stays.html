@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a Stay — Concierge of Airbnbs</title>
+<meta name="description" content="Search short-term rentals by city and dates for your weekend or night away in Southern California.">
+<style>
+  :root{--ink:#0d1b2a;--mut:#4a5a6a;--line:#dde5ee;--accent:#0e7c66;--bg:#f7fafc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid var(--line)}
+  .brand{font-weight:700;font-size:19px}.brand span{color:var(--accent)}
+  nav a{color:var(--mut);text-decoration:none;margin-left:22px;font-size:14px}nav a:hover{color:var(--ink)}
+  h1{font-size:36px;letter-spacing:-.02em;margin:34px 0 8px}
+  .sub{color:var(--mut);max-width:640px}
+  form{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr auto;gap:10px;margin:26px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+  label{display:block;font-size:11px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+  input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
+  button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:0 18px;font-weight:600;cursor:pointer;height:42px;align-self:end}
+  .cities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 40px}
+  .city{border:1px solid var(--line);border-radius:10px;padding:16px}
+  .city h3{font-size:16px}.city p{color:var(--mut);font-size:13px;margin:4px 0 10px}
+  .city a{color:var(--accent);text-decoration:none;font-size:13px;font-weight:600}
+  .note{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px;margin-top:20px}
+  @media(max-width:860px){form{grid-template-columns:1fr 1fr}.cities{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap"><nav>
+  <div class="brand">Concierge <span>of</span> Airbnbs</div>
+  <div><a href="index.html">Home</a><a href="stays.html">Find a Stay</a><a href="list-your-property.html">List Your Property</a></div>
+</nav></div>
+
+<div class="wrap">
+  <h1>Find a place for the night or the weekend</h1>
+  <p class="sub">Pick a city and dates. We route you to live availability from our partner networks today — and our own direct-booking inventory is coming online as hosts join.</p>
+
+  <form id="search">
+    <div><label for="dest">Destination</label>
+      <select id="dest">
+        <option>Menifee, CA</option><option>Temecula, CA</option><option>Murrieta, CA</option>
+        <option>Lake Elsinore, CA</option><option>Big Bear Lake, CA</option><option>Palm Springs, CA</option>
+        <option>San Diego, CA</option><option>Venice Beach, CA</option><option>Victorville, CA</option>
+      </select></div>
+    <div><label for="checkin">Check-in</label><input id="checkin" type="date"></div>
+    <div><label for="checkout">Check-out</label><input id="checkout" type="date"></div>
+    <div><label for="guests">Guests</label><input id="guests" type="number" min="1" max="16" value="2"></div>
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="cities" id="cities"></div>
+
+  <p class="note">Partner search opens live inventory on Airbnb / Vrbo with your dates. Want a direct-booking deal (no platform fees)? <a href="mailto:jkcontractorsllc1@gmail.com?subject=Direct%20booking%20request">Email us</a> and we'll match you.</p>
+</div>
+
+<footer><div class="wrap">© <span id="y"></span> Mark J. Russell LLC · Concierge of Airbnbs · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div></footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const cities=["Menifee, CA","Temecula, CA","Murrieta, CA","Lake Elsinore, CA","Big Bear Lake, CA","Palm Springs, CA","San Diego, CA","Venice Beach, CA","Victorville, CA"];
+const grid=document.getElementById('cities');
+grid.innerHTML=cities.map(c=>{
+  const city=c.split(',')[0];
+  const airbnb='https://www.airbnb.com/s/'+encodeURIComponent(city)+'/homes';
+  const vrbo='https://www.vrbo.com/search?destination='+encodeURIComponent(c);
+  return `<div class="city"><h3>${c}</h3><p>Homes and condos for nightly and weekend stays.</p><a href="${airbnb}" target="_blank" rel="noopener">Airbnb →</a> &nbsp; <a href="${vrbo}" target="_blank" rel="noopener">Vrbo →</a></div>`;
+}).join('');
+document.getElementById('search').addEventListener('submit',e=>{
+  e.preventDefault();
+  const dest=document.getElementById('dest').value;
+  const city=dest.split(',')[0];
+  const ci=document.getElementById('checkin').value, co=document.getElementById('checkout').value;
+  const guests=document.getElementById('guests').value;
+  let u='https://www.airbnb.com/s/'+encodeURIComponent(city)+'/homes?adults='+guests;
+  if(ci)u+='&checkin='+ci; if(co)u+='&checkout='+co;
+  window.open(u,'_blank','noopener');
+});
+</script>
+</body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List Your Property — Concierge of Airbnbs</title>
+<meta name="description" content="Independent hosts: keep more revenue with 1% commission, a free direct-booking site, dynamic pricing, and vetted cleaners.">
+<style>
+  :root{--ink:#0d1b2a;--mut:#4a5a6a;--line:#dde5ee;--accent:#0e7c66;--bg:#f7fafc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid var(--line)}
+  .brand{font-weight:700;font-size:19px}.brand span{color:var(--accent)}
+  nav a{color:var(--mut);text-decoration:none;margin-left:22px;font-size:14px}
+  h1{font-size:36px;margin:34px 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--mut);max-width:640px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}
+  .card{border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-size:17px;margin-bottom:6px}.card p{color:var(--mut);font-size:14px}
+  .form{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;margin:26px 0 40px}
+  .form h2{font-size:20px;margin-bottom:12px}
+  label{display:block;font-size:12px;letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin:10px 0 4px}
+  input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit}
+  textarea{min-height:100px}
+  button{margin-top:14px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:600;cursor:pointer}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap"><nav>
+  <div class="brand">Concierge <span>of</span> Airbnbs</div>
+  <div><a href="index.html">Home</a><a href="stays.html">Find a Stay</a><a href="list-your-property.html">List Your Property</a></div>
+</nav>
+<h1>List your property. Keep more of what it earns.</h1>
+<p class="sub">We handle the operations — listings, direct bookings, pricing, turnovers — while you stay the owner. Year one: 1% host commission, 0% guest fee.</p>
+<div class="cards">
+  <div class="card"><h3>1% host commission</h3><p>Year one, no guest fee. Direct bookings skip platform fees entirely.</p></div>
+  <div class="card"><h3>Free direct-booking site</h3><p>Your own branded booking page. The guest relationship stays yours.</p></div>
+  <div class="card"><h3>Vetted cleaners</h3><p>Insured turnover teams with quality checks and transparent pricing.</p></div>
+</div>
+<div class="form">
+  <h2>Tell us about your property</h2>
+  <form action="mailto:jkcontractorsllc1@gmail.com" method="post" enctype="text/plain">
+    <label>Your name</label><input name="name" required>
+    <label>Email</label><input name="email" type="email" required>
+    <label>Phone</label><input name="phone">
+    <label>Property city</label><input name="city" required>
+    <label>Bedrooms / sleeps</label><input name="size">
+    <label>Notes</label><textarea name="notes" placeholder="Current platforms, nightly rate, availability…"></textarea>
+    <button type="submit">Request onboarding</button>
+  </form>
+  <p style="color:var(--mut);font-size:12px;margin-top:10px">Submitting opens your email app. No account needed.</p>
+</div>
+<footer>© <span id="y"></span> Mark J. Russell LLC · Concierge of Airbnbs · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+</div>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body></html>
