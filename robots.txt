@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://invision19.github.io/concierge-of-airbnbs-site/sitemap.xml
